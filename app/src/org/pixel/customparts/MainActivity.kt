@@ -354,21 +354,6 @@ fun MainDashboard() {
                 onClick = { context.startActivity(Intent(context, RotationAnimationActivity::class.java)) }
             )
         )
-        add(
-            DashboardSearchEntry(
-                id = "builtin:hiddenapps",
-                title = stringResource(R.string.launcher_hidden_apps_title),
-                subtitle = stringResource(R.string.launcher_hidden_apps_subtitle),
-                breadcrumb = sectionLauncher,
-                titleEn = enString(R.string.launcher_hidden_apps_title),
-                subtitleEn = enString(R.string.launcher_hidden_apps_subtitle),
-                keywords = "launcher hidden apps hide home nexus pixel лаунчер скрытые приложения скрыть домой",
-                icon = Icons.Rounded.Apps,
-                iconContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                iconContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                onClick = { context.startActivity(Intent(context, HiddenLauncherAppsActivity::class.java)) }
-            )
-        )
         if (AppConfig.ENABLE_THERMALS) {
             add(
                 DashboardSearchEntry(
@@ -659,18 +644,9 @@ fun MainDashboard() {
                     }
                 }
 
-                // Pixel Launcher addon settings plus the remaining system-only launcher entry.
+                // Pixel Launcher addon settings.
                 item {
                     SettingsGroupCard(title = stringResource(R.string.launcher_settings_title)) {
-                        MainMenuNavigationRow(
-                            title = stringResource(R.string.launcher_hidden_apps_title),
-                            subtitle = stringResource(R.string.launcher_hidden_apps_subtitle),
-                            icon = Icons.Rounded.Apps,
-                            iconContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            iconContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                            onClick = { context.startActivity(Intent(context, HiddenLauncherAppsActivity::class.java)) }
-                        )
-
                         // Addon entries for "launcher" group
                         addonLauncherEntries.forEach { entry ->
                             HorizontalDivider()
@@ -1130,7 +1106,6 @@ private fun intentForTargetActivity(context: Context, targetActivity: String): I
         "appicons" -> Intent(context, AppIconsActivity::class.java)
         "addonmanager" -> Intent(context, AddonManagerActivity::class.java)
         "displaysettings", "display" -> Intent(context, DisplaySettingsActivity::class.java)
-        "hiddenlauncherapps", "launcher" -> Intent(context, HiddenLauncherAppsActivity::class.java)
         "systemuisettings", "systemui" -> Intent(context, SystemUISettingsActivity::class.java)
         "thermalconfigmanager", "thermal" -> Intent(context, ThermalConfigManagerActivity::class.java)
         else -> null
