@@ -192,21 +192,6 @@ fun MainDashboard() {
         )
         add(
             DashboardSearchEntry(
-                id = "builtin:overscroll",
-                title = stringResource(R.string.os_title_activity),
-                subtitle = stringResource(R.string.os_desc_activity),
-                breadcrumb = sectionSystem,
-                titleEn = enString(R.string.os_title_activity),
-                subtitleEn = enString(R.string.os_desc_activity),
-                keywords = "overscroll scroll physics bounce edge animation rubber прокрутка физика пружина отскок край анимация резинка скролл",
-                icon = Icons.Rounded.Animation,
-                iconContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                iconContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                onClick = { context.startActivity(Intent(context, OverscrollActivity::class.java)) }
-            )
-        )
-        add(
-            DashboardSearchEntry(
                 id = "builtin:display",
                 title = stringResource(R.string.display_title),
                 subtitle = stringResource(R.string.display_desc),
@@ -619,17 +604,6 @@ fun MainDashboard() {
                             iconContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
                             iconContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
                             onClick = { context.startActivity(Intent(context, SystemUISettingsActivity::class.java)) }
-                        )
-
-                        HorizontalDivider()
-
-                        MainMenuNavigationRow(
-                            title = stringResource(R.string.os_title_activity),
-                            subtitle = stringResource(R.string.os_desc_activity),
-                            icon = Icons.Rounded.Animation,
-                            iconContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-                            iconContentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                            onClick = { context.startActivity(Intent(context, OverscrollActivity::class.java)) }
                         )
 
                         if (AppConfig.ENABLE_THERMALS) {

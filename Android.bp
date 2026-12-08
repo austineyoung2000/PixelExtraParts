@@ -291,7 +291,6 @@ java_library {
 filegroup {
     name: "pixelparts_weave_framework",
     srcs: [
-        "soong/weave_gen/frameworks/base/core/java/android/widget/EdgeEffect.java",
         "soong/weave_gen/frameworks/base/core/java/android/widget/Magnifier.java",
         "soong/weave_gen/frameworks/base/core/java/android/window/WindowOnBackInvokedDispatcher.java",
         "soong/weave_gen/frameworks/base/core/java/android/app/Activity.java",

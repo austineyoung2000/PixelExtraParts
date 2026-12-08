@@ -24,7 +24,6 @@ func registerPixelPartsMutators(ctx android.RegisterMutatorsContext) {
 
 // Stock sources to drop, relative to frameworks/base/.
 var frameworkMinusApexExcludes = []string{
-	"core/java/android/widget/EdgeEffect.java",
 	"core/java/android/widget/Magnifier.java",
 	"core/java/android/window/WindowOnBackInvokedDispatcher.java",
 	"core/java/android/app/Activity.java",

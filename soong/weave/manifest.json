@@ -1,11 +1,5 @@
 [
   {
-    "rel": "frameworks/base/core/java/android/widget/EdgeEffect.java",
-    "spec": "packages/apps/PixelExtraParts/soong/weave/specs/frameworks/base/core/java/android/widget/EdgeEffect.java.patch",
-    "out": "packages/apps/PixelExtraParts/soong/weave_gen/frameworks/base/core/java/android/widget/EdgeEffect.java",
-    "type": "patch"
-  },
-  {
     "rel": "frameworks/base/core/java/android/widget/Magnifier.java",
     "spec": "packages/apps/PixelExtraParts/soong/weave/specs/frameworks/base/core/java/android/widget/Magnifier.java.patch",
     "out": "packages/apps/PixelExtraParts/soong/weave_gen/frameworks/base/core/java/android/widget/Magnifier.java",
