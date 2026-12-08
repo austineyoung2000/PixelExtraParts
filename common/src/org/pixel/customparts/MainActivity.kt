@@ -265,18 +265,6 @@ fun MainDashboard() {
                 onClick = { context.startActivity(Intent(context, SystemUISettingsActivity::class.java)) }
             )
         )
-        add(
-            MainDashboardSearchItem(
-                title = dynamicStringResource(R.string.launcher_hidden_apps_title),
-                subtitle = dynamicStringResource(R.string.launcher_hidden_apps_subtitle),
-                section = dynamicStringResource(R.string.launcher_settings_title),
-                keywords = "launcher hidden apps hide home nexus " + internalStringIndex.categoryText("launcher"),
-                icon = Icons.Rounded.Apps,
-                iconContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                iconContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                onClick = { context.startActivity(Intent(context, HiddenLauncherAppsActivity::class.java)) }
-            )
-        )
         if (AppConfig.ENABLE_THERMALS) {
             add(
                 MainDashboardSearchItem(
@@ -576,14 +564,6 @@ fun MainDashboard() {
                 // Pixel Launcher addon settings plus the remaining system-only launcher entry.
                 item {
                     SettingsGroupCard(title = dynamicStringResource(R.string.launcher_settings_title)) {
-                        MainMenuNavigationRow(
-                            title = dynamicStringResource(R.string.launcher_hidden_apps_title),
-                            subtitle = dynamicStringResource(R.string.launcher_hidden_apps_subtitle),
-                            icon = Icons.Rounded.Apps,
-                            iconContainerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            iconContentColor = MaterialTheme.colorScheme.onTertiaryContainer,
-                            onClick = { context.startActivity(Intent(context, HiddenLauncherAppsActivity::class.java)) }
-                        )
 
                         // Addon entries for "launcher" group
                         addonLauncherEntries.forEach { entry ->
@@ -879,7 +859,6 @@ private fun intentForTargetActivity(context: Context, targetActivity: String): I
         "appicons" -> Intent(context, AppIconsActivity::class.java)
         "addonmanager" -> Intent(context, AddonManagerActivity::class.java)
         "displaysettings", "display" -> Intent(context, DisplaySettingsActivity::class.java)
-        "hiddenlauncherapps", "launcher" -> Intent(context, HiddenLauncherAppsActivity::class.java)
         "systemuisettings", "systemui" -> Intent(context, SystemUISettingsActivity::class.java)
         "thermalconfigmanager", "thermal" -> Intent(context, ThermalConfigManagerActivity::class.java)
         else -> null
